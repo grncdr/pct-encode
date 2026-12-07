@@ -16,7 +16,7 @@ module.exports = function pctEncode(regexp) {
         encoded.push((c & 63) | 128);
       }
       return encoded.map(function (c) {
-        return '%' + c.toString(16).toUpperCase();
+        return '%' + (c < 16 ? '0' : '') + c.toString(16).toUpperCase();
       }).join('');
     })
   }
